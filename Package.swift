@@ -5,10 +5,7 @@ let package = Package(
     name: "division",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Division", targets: ["Division"]),
-
-        .library(name: "Division Foundation Integration", targets: ["Division Foundation Integration"]),
-        .library(name: "Division Test Support", targets: ["Division Test Support"]),
+        .library(name: "Division", targets: ["Division"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/rounding", branch: "main"),
@@ -28,20 +25,6 @@ let package = Package(
             path: "Sources/Division"
         ),
 
-        .target(
-            name: "Division Foundation Integration",
-            dependencies: [
-                .target(name: "Division")
-            ],
-            path: "Sources/Division Foundation Integration"
-        ),
-        .target(
-            name: "Division Test Support",
-            dependencies: [
-                .target(name: "Division")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Division Tests",
             dependencies: [
@@ -49,7 +32,6 @@ let package = Package(
                 .product(name: "Addition", package: "addition"),
                 .product(name: "Subtraction", package: "subtraction"),
                 .product(name: "Polarity", package: "polarity"),
-                .target(name: "Division Test Support"),
             ],
             path: "Tests/Division Tests"
         ),
