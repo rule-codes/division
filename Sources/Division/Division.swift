@@ -86,11 +86,7 @@ extension Division {
         let negative = (dividend < 0) != (divisor < 0)
         let increment: Bool
         do {
-            increment = try rounding.incrementsMagnitude(
-                isNegative: negative,
-                integralPartIsOdd: result.quotient % 2 != 0,
-                fractionComparedToHalf: comparison
-            )
+            increment = try rounding.increments(sign: negative ? .minus : .plus, parity: result.quotient % 2 != 0 ? .odd : .even, fraction: comparison)
         } catch { throw .inexact }
         guard increment else { return result }
         let roundedQuotient =
