@@ -1,6 +1,6 @@
 # division
 
-Use this package to divide fixed-width integers without trapping: every case where Swift's `/` and `%` would trap or lose information comes back as a typed failure. Start from `Division.quotient` for truncating division, `Division.exact` when the divisor must divide evenly, `Division.euclidean` for a remainder that is never negative, `Division.rounded` to pick the quotient's direction with a `Rounding` rule, and `Division.Signed.euclidean` when the dividend is held as a magnitude plus a `Polarity`. The rounding rules come from the sibling swift-rounding package.
+Use this package to divide fixed-width integers without trapping: every case where Swift's `/` and `%` would trap or lose information comes back as a typed failure. Start from `Division.quotient` for truncating division, `Division.exact` when the divisor must divide evenly, `Division.euclidean` for a remainder that is never negative, `Division.rounded` to pick the quotient's direction with a `Rounding` rule, and `Division.Signed.euclidean` when the dividend is held as a magnitude plus a `Polarity`. The rounding rules come from the sibling rounding package.
 
 ## Laws
 
