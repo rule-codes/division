@@ -29,8 +29,6 @@ let package = Package(
             name: "Division Tests",
             dependencies: [
                 .target(name: "Division"),
-                .product(name: "Addition", package: "addition"),
-                .product(name: "Subtraction", package: "subtraction"),
                 .product(name: "Polarity", package: "polarity"),
             ],
             path: "Tests/Division Tests"
