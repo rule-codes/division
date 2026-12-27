@@ -1,0 +1,58 @@
+[
+  {
+    "place": "Sources/Division/Division.swift euclidean arithmetic",
+    "digest": "2bfe8cda2a1eea7a",
+    "claim": "safe",
+    "reason": "The guards above it throw for a divisor below 0, and quotient(_:by:) throws for 0. A remainder below 0 then needs a divisor of at least 2, so the quotient is no lower than half the lowest value, and one less fits.",
+    "writer": 9684
+  },
+  {
+    "place": "Sources/Division/Division.swift euclidean arithmetic",
+    "digest": "3cffa0a64db70834",
+    "claim": "safe",
+    "reason": "It runs only where the guard above found a remainder below 0, and the first guard keeps the divisor at 0 or above. A negative and a positive value add up to one that lies between them, so the sum fits.",
+    "writer": 9684
+  },
+  {
+    "place": "Sources/Division/Division.swift rounded arithmetic",
+    "digest": "76b834ae391c602f",
+    "claim": "safe",
+    "reason": "The remainder comes from quotient(_:by:), through stepped, which returns quotientAndRemainder(dividingBy:) and throws for a divisor of 0. So its magnitude is smaller than the divisor's, and the difference is above 0.",
+    "writer": 9684
+  },
+  {
+    "place": "Sources/Division/Division.swift rounded arithmetic",
+    "digest": "5f4d63be863963e9",
+    "claim": "safe",
+    "reason": "It runs only where negative holds: the line above it tests that dividend and divisor differ in sign, and stepped returns stepped only for a remainder that is not 0, which has the sign of the dividend. Values of unlike sign add up to one that lies between them.",
+    "writer": 9684
+  },
+  {
+    "place": "Sources/Division/Division.swift rounded arithmetic",
+    "digest": "3b63f1cd78685ca5",
+    "claim": "safe",
+    "reason": "It runs only where negative does not hold: dividend and divisor have the same sign, and the remainder, which stepped returns, has the sign of the dividend. The difference of two values of the same sign lies within the type.",
+    "writer": 9684
+  },
+  {
+    "place": "Sources/Division/Division.swift stepped arithmetic",
+    "digest": "07f87bda916511f9-2740bff9a06371ed",
+    "claim": "safe",
+    "reason": "The remainder comes from quotient(_:by:) on the first line, which returns quotientAndRemainder(dividingBy:) and throws for a divisor of 0. So its magnitude is smaller than the divisor's, and the difference is above 0.",
+    "writer": 9684
+  },
+  {
+    "place": "Sources/Division/Division.swift stepped arithmetic",
+    "digest": "cfe2ffc48943140a-2740bff9a06371ed",
+    "claim": "safe",
+    "reason": "The guard on the remainder returns early when it is 0, so the divisor is at least 2 in magnitude and the quotient no lower than half the lowest value. negative holds only where the signs differ, so the type is signed, and one less fits.",
+    "writer": 9684
+  },
+  {
+    "place": "Sources/Division/Division.swift stepped arithmetic",
+    "digest": "eceab592377dc187-2740bff9a06371ed",
+    "claim": "safe",
+    "reason": "The guard on the remainder returns early when it is 0, so the divisor is at least 2 in magnitude and the quotient at most half the largest value. One more fits.",
+    "writer": 9684
+  }
+]

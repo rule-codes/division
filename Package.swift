@@ -9,8 +9,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/rounding", branch: "main"),
-        .package(url: "https://github.com/rule-codes/addition", branch: "main"),
-        .package(url: "https://github.com/rule-codes/subtraction", branch: "main"),
         .package(url: "https://github.com/rule-codes/polarity", branch: "main"),
     ],
     targets: [
@@ -18,8 +16,6 @@ let package = Package(
             name: "Division",
             dependencies: [
                 .product(name: "Rounding", package: "rounding"),
-                .product(name: "Addition", package: "addition"),
-                .product(name: "Subtraction", package: "subtraction"),
                 .product(name: "Polarity", package: "polarity"),
             ],
             path: "Sources/Division"

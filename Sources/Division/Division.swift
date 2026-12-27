@@ -1,7 +1,5 @@
-public import Addition
 public import Polarity
 public import Rounding
-public import Subtraction
 
 public enum Division {}
 
@@ -57,13 +55,7 @@ extension Division.Signed {
         guard result.remainder != .zero else {
             return (result.quotient == .zero ? .positive : .negative, result.quotient, .zero)
         }
-        do {
-            return (
-                .negative,
-                try Addition.exact(result.quotient, 1),
-                try Subtraction.exact(divisor, result.remainder)
-            )
-        } catch { throw .overflow }
+        return (.negative, result.quotient &+ 1, divisor &- result.remainder)
     }
 }
 
@@ -107,7 +99,7 @@ extension Division {
         let complement = divisor.magnitude - remainder
         let comparison: Order.Comparison = remainder < complement ? .less : (remainder > complement ? .greater : .equal)
         let negative = (dividend < .zero) != (divisor < .zero)
-        let odd = (result.quotient.words.first ?? 0) & 1 != 0
+        let odd = result.quotient & 1 != .zero
         let increment: Bool
         do {
             increment = try rounding.increments(sign: negative ? .minus : .plus, parity: odd ? .odd : .even, fraction: comparison)
