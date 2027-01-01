@@ -16,7 +16,7 @@ extension `Division.Rounded Migration Tests`.`Integer division applies rounding 
 
     @Suite struct `No integration cases are defined` {}
 
-    @Suite(.serialized) struct `No performance cases are defined` {}
+    @Suite struct `No performance cases are defined` {}
 }
 
 extension `Division.Rounded Migration Tests`.`Integer division applies rounding policies`.`Division preserves quotient remainder and rounding relationships` {
